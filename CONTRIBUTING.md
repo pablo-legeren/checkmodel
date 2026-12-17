@@ -84,8 +84,10 @@ class MyAdapter(BaseAdapter):
 register_adapter(MyModel, lambda model, X=None, y=None: MyAdapter(model))
 ```
 
-Override any derived property (`hat`, `pearson_residuals`, `loglik`, ...) when
-your library computes it more faithfully, for example to honour offsets.
+Override a derived property (`hat`, `pearson_residuals`, `loglik`, ...) when
+your library computes it more faithfully, for example to honour offsets. The
+members you can rely on across minor releases are listed under
+[API stability](https://pablo-legeren.github.io/checkmodel/api-reference/#api-stability).
 
 ## Releasing
 

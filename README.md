@@ -1,7 +1,5 @@
 # checkmodel
 
-**Status: alpha – API may change before 1.0**
-
 [![PyPI version](https://img.shields.io/pypi/v/checkmodel.svg)](https://pypi.org/project/checkmodel/)
 [![CI](https://github.com/pablo-legeren/checkmodel/actions/workflows/ci.yml/badge.svg)](https://github.com/pablo-legeren/checkmodel/actions/workflows/ci.yml)
 [![Python versions](https://img.shields.io/pypi/pyversions/checkmodel.svg)](https://pypi.org/project/checkmodel/)
@@ -223,6 +221,14 @@ tables, overdispersion, zero-inflation, ICC, Nakagawa's R² and lme4's
 influence measures, for 27 models (including negative binomial, probit,
 cloglog, Gamma and inverse Gaussian GLMs) over mtcars, iris, warpbreaks,
 bioChemists, sleepstudy and synthetic data.
+
+## Stability
+
+Since 1.0 the API is stable and follows [semantic versioning](https://semver.org/):
+nothing documented is renamed, removed or given a new default before 2.0.
+A value that changes to match R is a bug fix and is listed in the changelog.
+What the guarantee covers, including the extension interface, is in
+[API stability](https://pablo-legeren.github.io/checkmodel/api-reference/#api-stability).
 
 ## Contributing
 
