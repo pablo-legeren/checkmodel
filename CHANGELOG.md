@@ -6,6 +6,33 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-17
+
+The API is stable. From this release `checkmodel` follows semantic
+versioning. [API stability](https://pablo-legeren.github.io/checkmodel/api-reference/#api-stability)
+lists what is covered, including which `BaseAdapter` members custom adapters
+can override.
+
+### Changed
+
+- Development status on PyPI is now "Production/Stable", and the README no
+  longer says the API may change.
+
+### Added
+
+- An API stability policy in the API reference, linked from the README and
+  `CONTRIBUTING.md`.
+- CI also runs every Monday, so a dependency release that breaks
+  `checkmodel` shows up without a push.
+
+### Fixed
+
+- scikit-learn 1.10: every check and metric on a `LogisticRegression` fitted
+  without an explicit `C` failed with "could not convert string to float:
+  'deprecated'". scikit-learn 1.10 replaces `C` with `alpha`. `checkmodel` now
+  reads `alpha` (and `alpha_` for `LogisticRegressionCV`) when `C` is not set,
+  so `LogisticRegression(alpha=0)` counts as unpenalized.
+
 ## [0.2.1] - 2026-11-04
 
 ### Fixed
@@ -124,7 +151,8 @@ First public release.
   (to 1e-4) on 27 reference models; Bayesian statistics on the same posterior
   draws. Deliberate differences are listed in `docs/comparison-with-r.md`.
 
-[Unreleased]: https://github.com/pablo-legeren/checkmodel/compare/v0.2.1...HEAD
+[Unreleased]: https://github.com/pablo-legeren/checkmodel/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/pablo-legeren/checkmodel/compare/v0.2.1...v1.0.0
 [0.2.1]: https://github.com/pablo-legeren/checkmodel/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/pablo-legeren/checkmodel/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/pablo-legeren/checkmodel/releases/tag/v0.1.0
