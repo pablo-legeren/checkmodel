@@ -19,6 +19,7 @@ nav:
       - Bayesian models: examples/06_bayesian_models.ipynb
   - API reference: api-reference.md
   - Comparison with R: comparison-with-r.md
+  - References: references.md
   - Changelog: changelog.md
 
 theme:

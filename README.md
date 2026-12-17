@@ -115,6 +115,9 @@ Worked notebooks, runnable in the browser:
 | `model_performance(model)` | Metric table for one model | AIC, AICc, BIC, R², RMSE, Sigma, log loss, scoring rules, PCP |
 | `compare_performance(*models)` | Metric tables side by side, optional ranking | Adds Akaike weights |
 
+The papers behind each method are listed in
+[References](https://pablo-legeren.github.io/checkmodel/references/).
+
 Every check returns a typed result:
 
 ```python
