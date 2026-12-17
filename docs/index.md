@@ -33,6 +33,8 @@ random-effect normality. Every model starts with a posterior predictive check.
 - **[API reference](api-reference.md)**: every function and result type.
 - **[Comparison with R](comparison-with-r.md)**: function-by-function mapping
   and the few deliberate differences.
+- **[References](references.md)**: the papers behind each method, and what to
+  cite.
 
 ## Tested against R
 
