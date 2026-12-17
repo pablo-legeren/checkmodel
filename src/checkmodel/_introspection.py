@@ -1149,8 +1149,14 @@ def _sklearn_logistic_is_penalized(model: Any) -> bool:
     penalty = getattr(model, "penalty", "l2")
     if penalty is None or penalty == "none":
         return False
-    C = getattr(model, "C_", getattr(model, "C", 1.0))
-    return not bool(np.all(np.isinf(np.asarray(C, dtype=float))))
+    # scikit-learn 1.10 replaced the inverse strength C with a strength alpha and
+    # leaves C as the string "deprecated" unless the user sets it, in which case
+    # C still takes precedence.
+    C = getattr(model, "C_", getattr(model, "C", None))
+    if C is not None and not isinstance(C, str):
+        return not bool(np.all(np.isinf(np.asarray(C, dtype=float))))
+    alpha = getattr(model, "alpha_", getattr(model, "alpha", 1.0))
+    return bool(np.any(np.asarray(alpha, dtype=float) != 0))
 
 
 class SklearnAdapter(BaseAdapter):

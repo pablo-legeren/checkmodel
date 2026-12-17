@@ -164,6 +164,18 @@ def test_penalized_sklearn_models_are_flagged(mtcars):
     assert as_adapter(LogisticRegression().fit(X, mtcars["vs"]), X, mtcars["vs"]).info.is_penalized
 
 
+@pytest.mark.skipif(
+    "alpha" not in LogisticRegression().get_params(),
+    reason="LogisticRegression takes alpha from scikit-learn 1.10",
+)
+def test_sklearn_logistic_alpha_sets_the_penalty(mtcars):
+    # scikit-learn 1.10 leaves C as the string "deprecated" when only alpha is set.
+    X, y = mtcars[["wt", "hp"]], mtcars["vs"]
+    unpenalized = LogisticRegression(alpha=0.0, max_iter=10_000).fit(X, y)
+    assert not as_adapter(unpenalized, X, y).info.is_penalized
+    assert as_adapter(LogisticRegression(alpha=0.5).fit(X, y), X, y).info.is_penalized
+
+
 def test_sklearn_logistic_recodes_string_labels(mtcars):
     X = mtcars[["mpg", "wt"]]
     labels = np.where(mtcars["vs"] == 1, "straight", "v-shaped")
